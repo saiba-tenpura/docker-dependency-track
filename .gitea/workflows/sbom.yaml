@@ -7,7 +7,7 @@ on:
 
 env:
   # renovate: datasource=github-releases depName=cdxgen/cdxgen
-  CDXGEN_VERSION: v13.6.0
+  CDXGEN_VERSION: v13.10.1
 
 jobs:
   sbom:

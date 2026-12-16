@@ -9,7 +9,7 @@ jobs:
   renovate:
     runs-on: ubuntu-latest
     container:
-      image: renovate/renovate:45.1
+      image: renovate/renovate:45.39
     env:
       RENOVATE_TOKEN: ${{ secrets.BOT_TOKEN }}
       GITHUB_COM_TOKEN: ${{ secrets.GH_TOKEN }}

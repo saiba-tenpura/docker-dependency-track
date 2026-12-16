@@ -1,6 +1,6 @@
 services:
   apiserver:
-    image: ghcr.io/dependencytrack/apiserver:5.2.2
+    image: ghcr.io/dependencytrack/apiserver:5.2.3
     restart: unless-stopped
     deploy:
       resources:
@@ -25,7 +25,7 @@ services:
       - "traefik.http.routers.dtrack-api.rule=Host(`${DTRACK_DOMAIN:?DTRACK_DOMAIN must be set in .env}`) && PathPrefix(`/api`)"
 
   frontend:
-    image: ghcr.io/dependencytrack/frontend:5.2.2
+    image: ghcr.io/dependencytrack/frontend:5.2.3
     restart: unless-stopped
     environment:
       API_BASE_URL: "https://${DTRACK_DOMAIN}"
