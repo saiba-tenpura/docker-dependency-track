@@ -22,7 +22,7 @@ As for how to set up Traefik, refer to this [repository](https://github.com/saib
 3. `docker compose config` to check the interpolation, then `docker compose up -d`.
 4. Open `https://<DTRACK_DOMAIN>`, sign in with `admin` / `admin` and change the password.
 5. Under Administration → Access Management → Teams → Automation: give the team `BOM_UPLOAD` and `PROJECT_CREATION_UPLOAD`, create an API key, and store it as the Gitea secret `DT_API_KEY`.
-6. Enable the vulnerability sources you want (NVD, GitHub Advisories, OSV). Some need tokens, which DT keeps in its secret store. The first mirror can take a while.
+6. Enable the vulnerability sources you want. OSV is recommended.
 7. Create a license group and a license policy (allow-list or deny-list). Policies are evaluated on BOM upload, on scheduled analysis and on manual trigger; editing a policy does not re-run it immediately.
 
 ### Gitea
@@ -51,3 +51,15 @@ Can be setup using this [repository](https://github.com/saiba-tenpura/docker-git
 |-----------------|--------------------------------------------------------|
 | `REPO_FILTER`   | One glob such as `myorg/*`, used by both jobs.         |
 | `DT_URL`        | `https://<DTRACK_DOMAIN>`.                             |
+
+## Usage
+
+### Renovate
+
+- Minor and patch updates arrive on Monday mornings, grouped into a single merge request that covers npm,
+  Docker images and pinned tool versions. Majors come as single merge requests.
+- Security fixes (CVEs from osv.dev) ignore the schedule. Their titles end with `[SECURITY]`.
+- The **Dependency Dashboard** issue in each project lists pending updates and CVEs. Ticking a checkbox
+  takes effect at the next scheduled run (every 6 hours).
+- Projects need no `renovate.json`. Overrides for single projects go into `default.json` as `packageRules`
+  with `matchRepositories`, or into an optional `renovate.json` in the project.
