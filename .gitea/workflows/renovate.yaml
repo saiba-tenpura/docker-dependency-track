@@ -22,7 +22,7 @@ jobs:
           "autodiscoverFilter": ["${{ vars.REPO_FILTER }}"],
           "onboarding": false,
           "requireConfig": "optional",
-          "extends": ["config:recommended", "local>${{ github.repository }}"]
+          "extends": ["local>${{ github.repository }}"]
         }
 
     steps:
